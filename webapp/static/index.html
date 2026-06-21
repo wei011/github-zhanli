@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub 秋招开源战力评分器</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>⚔️ GitHub 秋招开源战力评分器</h1>
+    <p class="sub">大厂面试已加入「开源项目考察」，<b>GitHub 高星项目可直接进二面</b>，学历仅排第五。<br>输入用户名，用 <b id="m-n">…</b> 个真实开发者当标尺，看看你的开源战力排在哪。</p>
+  </header>
+
+  <section class="search">
+    <div class="ico">@</div>
+    <input id="login" type="text" placeholder="输入 GitHub 用户名，如 karpathy" autocomplete="off">
+    <button id="go">测一测 →</button>
+  </section>
+  <div id="msg" class="msg"></div>
+
+  <section class="card result" id="result" style="display:none">
+    <div class="head">
+      <img id="avatar" class="avatar" alt="">
+      <div class="who">
+        <div id="who-name" class="name"></div>
+        <a id="who-login" class="login" target="_blank"></a>
+      </div>
+      <div class="tierbox">
+        <div id="tier-icon" class="tier-icon"></div>
+        <div id="tier-name" class="tier-name"></div>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="score"><span id="composite">0</span><small>战力</small></div>
+      <div class="beat">击败了基准库里 <b id="beat">0</b>% 的开发者</div>
+      <div id="tier-blurb" class="blurb"></div>
+    </div>
+
+    <div class="dims" id="dims"></div>
+
+    <div id="signal" class="signal"></div>
+
+    <div class="advice">
+      <h3>📋 秋招建议</h3>
+      <ul id="advice"></ul>
+    </div>
+
+    <div class="share">
+      <button id="copy" class="ghost">复制战绩文案</button>
+      <span class="hint">截图发群，喊同学来比一比 ⚔️</span>
+    </div>
+  </section>
+
+  <section class="examples">
+    <span>试试：</span>
+    <a class="eg" data-u="karpathy">karpathy</a>
+    <a class="eg" data-u="yihong0618">yihong0618</a>
+    <a class="eg" data-u="antirez">antirez</a>
+    <a class="eg" data-u="wei011">wei011</a>
+  </section>
+
+  <footer>
+    数据 100% 来自 GitHub 官方 API · 百分位来自真实开发者基准库 · 零依赖开源 ·
+    <a href="https://github.com/wei011/github-zhanli" target="_blank">GitHub</a>
+  </footer>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
